@@ -140,7 +140,7 @@ const NATIVES = {
     <li class="el-regalo" data-regalo="0"><span>Bodas Cemaco</span></li>
     <li class="el-regalo" data-regalo="1"><span>Bodas Max</span></li>
     <li class="el-regalo" data-regalo="2"><span>Bodas Sears</span></li>
-    <li class="el-regalo" data-regalo="3"><span>Bodas Siman</span></li>
+    <li class="el-regalo" data-regalo="3"><span>Bodas Simán</span></li>
   </ul>
 </article>`,
 };

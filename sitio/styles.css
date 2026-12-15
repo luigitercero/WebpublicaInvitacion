@@ -146,7 +146,7 @@ body {
 /* ---------- Formulario RSVP ---------- */
 .rsvp {
   background: #fffdf9; border: 3px solid #eadfc8; border-radius: 22px;
-  padding: 48px 42px 36px; display: flex; flex-direction: column; gap: 40px;
+  padding: 48px 42px 36px; display: flex; flex-direction: column; gap: 40px; justify-content: space-between;
   font-family: 'Cormorant Garamond', serif; color: var(--gold);
 }
 .rsvp h3 { margin: 0 0 8px; font-weight: 500; font-size: 46px; }
@@ -163,7 +163,7 @@ body {
 .rsvp .opt { position: relative; }
 .rsvp .opt input { position: absolute; opacity: 0; }
 .rsvp .opt span {
-  display: flex; align-items: center; height: 250px; padding: 0 16px;
+  display: flex; align-items: center; height: 64px; padding: 0 16px;
   background: #f1ebe1; border-radius: 8px; font-weight: 500; font-size: 21px;
   border: 2px solid transparent; cursor: pointer; transition: background .3s, border-color .3s, transform .2s;
 }

@@ -18,7 +18,7 @@ window.BODA = {
     { texto: 'Bodas Cemaco', enlace: '' },
     { texto: 'Bodas Max',    enlace: '' },
     { texto: 'Bodas Sears',  enlace: '' },
-    { texto: 'Bodas Siman',  enlace: '' },
+    { texto: 'Bodas Simán',  enlace: '' },
   ],
 
   // Música de fondo. Empieza al dar "Click Aquí" en el sobre; hay un botón dorado para pausar.

@@ -241,14 +241,14 @@ const OVERLAYS = {
       <span class="firma-orn" aria-hidden="true"></span>
     </div>`,
     `<form class="el rsvp" id="rsvp" style="left:233px;top:1063px;width:573px;height:1291px" novalidate>
-      <h3>Confirmación Asistencia</h3>
+      <h3>Confirmación de asistencia</h3>
       <label>Tu nombre*<input name="nombre" required autocomplete="name"></label>
       <fieldset><legend>¿Podrás asistir a nuestra boda?*</legend>
         <label class="opt"><input type="radio" name="asistira" value="Sí" required><span>Sí, definitivamente</span></label>
         <label class="opt"><input type="radio" name="asistira" value="No"><span>No podré, lo siento</span></label>
       </fieldset>
       <label>¿Cuántas personas asistirán?*<input name="personas" type="number" min="0" max="20" inputmode="numeric" required></label>
-      <label>Nombre los asistentes*<textarea name="asistentes" rows="3" required></textarea></label>
+      <label>Nombre de los asistentes*<textarea name="asistentes" rows="3" required></textarea></label>
       <button type="submit">Enviar</button>
       <p class="msg" role="status"></p>
     </form>`,
