@@ -1,0 +1,5 @@
+# dependencias (se reinstalan con: cd _tools && npm install)
+node_modules/
+# capturas de prueba generadas durante el desarrollo
+_extract/*.png
+.DS_Store

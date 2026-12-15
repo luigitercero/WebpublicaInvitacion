@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const [,, url, out, w='1200', h='800', full='1'] = process.argv;
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--allow-file-access-from-files']});
+const p = await b.newPage(); await p.setViewport({width:+w,height:+h});
+p.on('pageerror', e=>console.log('PAGEERROR', e.message));
+p.on('console', m=>{ if(m.type()==='error') console.log('CONSOLE', m.text()); });
+if(process.env.RM) await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+await p.goto(url,{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,60));}scrollTo({top:0,behavior:'instant'});}); await new Promise(r=>setTimeout(r,1500));
+await p.screenshot({path:out, fullPage: full==='1'});
+await b.close();

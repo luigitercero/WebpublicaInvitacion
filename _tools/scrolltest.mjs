@@ -1,0 +1,16 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new'});
+const p = await b.newPage(); await p.setViewport({width:1024,height:800});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/',{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,3000));
+await p.screenshot({path:'_extract/st-0.png'});
+await p.mouse.click(400, 300); await new Promise(r=>setTimeout(r,350));
+await p.screenshot({path:'_extract/st-1.png'});
+await new Promise(r=>setTimeout(r,2600));
+const y1 = await p.evaluate(()=>({y:scrollY, pasesTop: document.getElementById('pases').getBoundingClientRect().top, cur:document.querySelector('.topbar a[aria-current]')?.dataset.view}));
+await p.screenshot({path:'_extract/st-2.png'});
+const regalos = await p.evaluate(()=>[...document.querySelectorAll('[data-regalo]')].map(e=>e.textContent.trim()));
+await p.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'})); await new Promise(r=>setTimeout(r,3000));
+await p.screenshot({path:'_extract/st-3.png'});
+console.log(JSON.stringify({y1,regalos,errs}));
+await b.close();

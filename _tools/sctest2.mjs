@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--autoplay-policy=user-gesture-required']});
+const p = await b.newPage(); await p.setViewport({width:1024,height:800});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/',{waitUntil:'networkidle2',timeout:60000});
+await p.waitForFunction(()=>!document.querySelector('.music-btn').hidden,{timeout:30000});
+await p.mouse.click(400,300);
+await new Promise(r=>setTimeout(r,5000));
+const pos = () => p.evaluate(()=>new Promise(res=>{const w=SC.Widget(document.querySelector('.sc-player'));w.getPosition(x=>w.getVolume(v=>w.isPaused(pa=>res({pos:Math.round(x),vol:Math.round(v),paused:pa}))))}));
+const a = await pos(); const ui1 = await p.evaluate(()=>document.querySelector('.music-btn').className);
+await p.click('.music-btn'); await new Promise(r=>setTimeout(r,1500));
+const b2 = await pos(); const ui2 = await p.evaluate(()=>document.querySelector('.music-btn').className);
+await p.click('.music-btn'); await new Promise(r=>setTimeout(r,2500));
+const c = await pos();
+await p.screenshot({path:'_extract/sc.png'});
+console.log(JSON.stringify({tras_clic_sobre:a, ui1, tras_pausa:b2, ui2, tras_reanudar:c, errs}));
+await b.close();

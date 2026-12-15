@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const [,, url, out] = process.argv;
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new'});
+const p = await b.newPage();
+await p.emulate({viewport:{width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.goto(url,{waitUntil:'domcontentloaded'}); await new Promise(r=>setTimeout(r,3000));
+await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,80));}scrollTo({top:0,behavior:'instant'});});
+await new Promise(r=>setTimeout(r,2500));
+const info = await p.evaluate(()=>({h:document.body.scrollHeight, sw:document.documentElement.scrollWidth, mode:document.documentElement.classList.contains('m-mode')}));
+await p.screenshot({path:out, fullPage:true});
+console.log(JSON.stringify({info,errs}));
+await b.close();

@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'node:fs';
+const wav = fs.readFileSync('/private/tmp/claude-501/tono.wav');
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--autoplay-policy=user-gesture-required']});
+const p = await b.newPage(); await p.setViewport({width:1024,height:800});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.setRequestInterception(true);
+p.on('request', r => r.url().endsWith('/assets/musica.mp3') ? r.respond({status:200, contentType:'audio/wav', body: r.method()==='HEAD' ? '' : wav}) : r.continue());
+await p.goto('http://localhost:8765/',{waitUntil:'networkidle0'}); await new Promise(r=>setTimeout(r,1500));
+const before = await p.evaluate(()=>({btnVisible: !document.querySelector('.music-btn').hidden, label: document.querySelector('.music-btn').getAttribute('aria-label')}));
+await p.mouse.click(400,300); await new Promise(r=>setTimeout(r,2000));
+const playing = await p.evaluate(()=>({on: document.querySelector('.music-btn').classList.contains('on'), label: document.querySelector('.music-btn').getAttribute('aria-label')}));
+await p.screenshot({path:'_extract/music.png'});
+await p.click('.music-btn'); await new Promise(r=>setTimeout(r,1000));
+const paused = await p.evaluate(()=>({on: document.querySelector('.music-btn').classList.contains('on'), pref: localStorage.getItem('boda-musica')}));
+console.log(JSON.stringify({before, playing, paused, errs}));
+await b.close();

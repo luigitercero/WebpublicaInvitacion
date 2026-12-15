@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new'});
+const p = await b.newPage();
+await p.emulate({viewport:{width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true},userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'});
+await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+await p.goto('http://localhost:8765/',{waitUntil:'domcontentloaded'}); await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,60));}});
+await p.evaluate(()=>scrollTo({top:document.body.scrollHeight,behavior:'instant'})); await new Promise(r=>setTimeout(r,2000));
+await p.screenshot({path:'_extract/m-end.png'});
+const info = await p.evaluate(()=>{const k=document.querySelector('[data-region="k"]');const r=k.getBoundingClientRect();return {regionK:{top:Math.round(r.top+scrollY),h:Math.round(r.height)}, body:document.body.scrollHeight, firma:document.querySelector('.firma').getBoundingClientRect().top+scrollY, firmaParent:document.querySelector('.firma').parentElement.className, last: [...document.body.children].slice(-4).map(e=>e.tagName+'.'+e.className)}});
+console.log(JSON.stringify(info));
+await b.close();

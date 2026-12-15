@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boda Maria Jose y Luis//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ceremonia-20270306@boda-mariajose-luis
+DTSTAMP:20261123T000000Z
+DTSTART:20270306T202000Z
+DTEND:20270306T213000Z
+SUMMARY:Boda María José & Luis · Ceremonia religiosa
+LOCATION:Iglesia Santo Domingo\, Basílica de Nuestra Señora del Rosario\, Ciudad de Guatemala
+DESCRIPTION:Ceremonia religiosa de la boda de María José & Luis Estuardo. Código de vestimenta: formal.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de María José & Luis
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:recepcion-20270306@boda-mariajose-luis
+DTSTAMP:20261123T000000Z
+DTSTART:20270307T000000Z
+DTEND:20270307T070000Z
+SUMMARY:Boda María José & Luis · Recepción
+LOCATION:Museo La Merced\, Centro histórico\, Ciudad de Guatemala
+GEO:14.64308;-90.5077864
+DESCRIPTION:Recepción a las 6:00 pm. Ingreso de los novios 18:30\, cena 19:00\, fiesta 20:00. Evento solo para adultos.
+END:VEVENT
+END:VCALENDAR
