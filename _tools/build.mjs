@@ -277,6 +277,8 @@ for (const pg of PAGES) {
     }
     // Regalos: subir los textos por encima de las rosas y correr las rosas hacia la esquina
     if (sec.id === 'PB0GJM2WTlslSxWs') {
+      // "Nuestra historia": centrar el título dentro de su marco dorado, fuera de las rosas
+      items = items.map(i => (i.type === 'text' && JSON.stringify(i.nodes).includes('Nuestra historia')) ? { ...i, cx: i.cx + 92 } : i);
       items = items.map(i => (i.type === 'img' && fileOf(i).startsWith('a9d8b02b') && i.cy > 4700) ? { ...i, cx: i.cx + 48, cy: i.cy + 34, w: i.w * .85, h: i.h * .85, inner: i.inner && { ...i.inner, x: i.inner.x * .85, y: i.inner.y * .85, w: i.inner.w * .85, h: i.inner.h * .85 } } : i);
     }
     if (pg.key === 'pases') {

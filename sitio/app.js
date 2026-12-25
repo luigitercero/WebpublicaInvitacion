@@ -135,7 +135,7 @@
       const d = Math.floor(t / 86400); t -= d * 86400;
       const h = Math.floor(t / 3600); t -= h * 3600;
       const m = Math.floor(t / 60); const s = Math.floor(t - m * 60);
-      set('d', String(d).padStart(3, '0')); set('h', String(h).padStart(2, '0'));
+      set('d', String(d).padStart(2, '0')); set('h', String(h).padStart(2, '0'));
       set('m', String(m).padStart(2, '0')); set('s', String(s).padStart(2, '0'));
     };
     tick(); setInterval(tick, 1000);
@@ -226,7 +226,7 @@
           open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
           msg.textContent = 'Se abrió WhatsApp para enviar tu confirmación.';
         } else {
-          msg.textContent = 'Falta configurar el envío (config.js).';
+          msg.textContent = 'Muy pronto podrás confirmar aquí. ¡Gracias por tu paciencia!';
         }
       } catch {
         msg.textContent = 'No se pudo enviar. Intenta de nuevo.';
