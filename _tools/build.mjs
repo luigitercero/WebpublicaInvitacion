@@ -72,7 +72,8 @@ function pal(c) {
 }
 const palAll = (str) => str.replace(/rgba?\([^)]*\)|#[0-9a-fA-F]{6}\b/g, (c) => pal(c));
 // navegación por scroll: los textos de "clic" invitan a deslizar
-const TEXT_FIX = (h) => h;
+// correcciones de texto del diseño original
+const TEXT_FIX = (h) => h.replace(/\bBodas Siman\b/, 'Bodas Simán');
 const r1 = (n) => Math.round(n * 10) / 10;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const fileOf = (it) => { const f = path.basename(it.local || it.src); return /\.(png|jpe?g)$/i.test(f) ? f.replace(/\.(png|jpe?g)$/i, '.webp') : f; };
@@ -177,6 +178,8 @@ function renderImg(it) {
 
 // Lo que sale del sobre: --b = cuánto sobresale su borde inferior por debajo del sobre (se recorta),
 // --o = retraso propio (la foto sale después de la tarjeta)
+// dirección pública del sitio (GitHub Pages); la usa la vista previa al compartir el enlace (WhatsApp, etc.)
+const SITE_URL = 'https://luigitercero.github.io/Boda-mariaJose_luisAzurdia/';
 const ENV_BOTTOM = 600;
 // borde superior del frente del sobre (bolsa) medido de la imagen, en px del lienzo; lo de abajo queda oculto
 const ENV_EDGE = [[832, 272], [819, 280], [799, 295], [779, 309], [758, 326], [738, 341], [718, 357], [698, 373], [677, 389], [657, 406], [640, 438], [555, 438], [535, 422], [515, 401], [495, 386], [474, 370], [454, 356], [434, 337], [413, 322], [393, 306], [373, 291], [353, 276], [330, 265]];
@@ -372,7 +375,8 @@ const out = `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="María José & Luis · Nuestra boda">
 <meta property="og:description" content="06 de marzo de 2027 · Ciudad de Guatemala">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="${SITE_URL}assets/og.jpg">
+<meta property="og:url" content="${SITE_URL}">
 <meta name="theme-color" content="#0E1C33">
 <link rel="preload" href="assets/fonts/GreatVibes-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/CormorantGaramond-normal-500-latin.woff2" as="font" type="font/woff2" crossorigin>
