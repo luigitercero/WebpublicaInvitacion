@@ -66,7 +66,9 @@
 
   /* Pases personalizados: ?pases=3&para=Familia%20López */
   const q = new URLSearchParams(location.search);
-  const pases = q.get('pases') || (window.BODA_PASES ? String(window.BODA_PASES) : null);
+  // en la página de Claude solo pasa el #nombre del enlace: #pases-3 equivale a 3 pases
+  const hashPases = (location.hash.match(/^#pases-(\d{1,2})$/) || [])[1];
+  const pases = q.get('pases') || hashPases || (window.BODA_PASES ? String(window.BODA_PASES) : null);
   const para = q.get('para');
   if (pases) document.querySelectorAll('[data-pases] span').forEach((s, i) => { if (i === 0) s.textContent = pases; });
   if (pases && pases !== '1') document.querySelectorAll('#pases .el.txt span').forEach(s => { if (s.textContent.trim() === 'pase') s.textContent = 'pases'; });
