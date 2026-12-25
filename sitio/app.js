@@ -261,7 +261,7 @@
     const n = +box.dataset.n || 10;
     for (let i = 0; i < n; i++) {
       const s = document.createElement('i');
-      s.style.cssText = `left:${rnd(0, 96)}%;top:${rnd(0, 92)}%;--s:${rnd(10, 22).toFixed(0)}px;--t:${rnd(2.6, 4.8).toFixed(1)}s;--dl:${rnd(0, 4).toFixed(1)}s`;
+      s.style.cssText = `left:${rnd(0, 96)}%;top:${rnd(0, 92)}%;--s:${rnd(10, 22).toFixed(0)}px;--dur:${rnd(2.6, 4.8).toFixed(1)}s;--dl:${rnd(0, 4).toFixed(1)}s`;
       box.appendChild(s);
     }
   });
@@ -272,7 +272,7 @@
   for (let i = 0; i < count; i++) {
     const p = document.createElement('span');
     p.className = 'petal';
-    p.style.cssText = `--x:${rnd(0, 100).toFixed(1)}vw;--w:${rnd(11, 19).toFixed(0)}px;--t:${rnd(14, 24).toFixed(1)}s;--dl:${rnd(-24, 2).toFixed(1)}s;--dx:${rnd(-14, 14).toFixed(0)}vw;--r:${rnd(240, 720).toFixed(0)}deg`;
+    p.style.cssText = `--x:${rnd(0, 100).toFixed(1)}vw;--w:${rnd(11, 19).toFixed(0)}px;--dur:${rnd(14, 24).toFixed(1)}s;--dl:${rnd(-24, 2).toFixed(1)}s;--dx:${rnd(-14, 14).toFixed(0)}vw;--r:${rnd(240, 720).toFixed(0)}deg`;
     layer.appendChild(p);
   }
   document.body.appendChild(layer);
