@@ -179,7 +179,7 @@ function renderImg(it) {
 // Lo que sale del sobre: --b = cuánto sobresale su borde inferior por debajo del sobre (se recorta),
 // --o = retraso propio (la foto sale después de la tarjeta)
 // dirección pública del sitio (GitHub Pages); la usa la vista previa al compartir el enlace (WhatsApp, etc.)
-const SITE_URL = 'https://luigitercero.github.io/Boda-mariaJose_luisAzurdia/';
+const SITE_URL = 'https://luigitercero.github.io/WebpublicaInvitacion/';
 const ENV_BOTTOM = 600;
 // borde superior del frente del sobre (bolsa) medido de la imagen, en px del lienzo; lo de abajo queda oculto
 const ENV_EDGE = [[832, 272], [819, 280], [799, 295], [779, 309], [758, 326], [738, 341], [718, 357], [698, 373], [677, 389], [657, 406], [640, 438], [555, 438], [535, 422], [515, 401], [495, 386], [474, 370], [454, 356], [434, 337], [413, 322], [393, 306], [373, 291], [353, 276], [330, 265]];
