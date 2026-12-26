@@ -7,7 +7,7 @@ Genera sitio/assets/img/sobre-*.webp y _extract/envelope-overrides.json (lo usa 
 """
 import json, os
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(ROOT, 'assets-fuente', 'textura-sobre-rosas.webp')
@@ -15,13 +15,21 @@ ORIG = os.path.join(ROOT, '_extract', 'originals')
 OUT = os.path.join(ROOT, 'sitio', 'assets', 'img')
 SPRITES = ('d350850e', 'fa507e31', '3ccc0735', '541e6842')
 
-GAIN = 1.5      # intensidad del relieve
+GAIN = 0.75     # intensidad del relieve (suave, para no competir con las rosas rojas)
 TINT = 0.22     # cuánto se acerca el color al de la textura
 DENS = 2.0      # resolución de salida respecto al tamaño mostrado (retina)
 
 tex_full = Image.open(TEX).convert('RGB')
 # quitar el marco gris de la foto
 tex_full = tex_full.crop((60, 95, 708, 1262))
+# la foto de la textura es un sobre real: sus propios cortes y pliegues no deben pasar a nuestros sobres
+FOLDS = [((8, 8), (312, 506)), ((312, 506), (322, 545)), ((322, 610), (38, 1098)),
+         ((646, 4), (334, 522)), ((334, 522), (330, 545)), ((342, 642), (562, 1166))]
+fold_mask = Image.new('L', tex_full.size, 0)
+_d = ImageDraw.Draw(fold_mask)
+for a, b in FOLDS:
+    _d.line([a, b], fill=255, width=14)
+_d.ellipse((295, 540, 350, 615), fill=255)   # muesca dorada del centro
 
 
 def cover(img, w, h):
@@ -39,6 +47,9 @@ def texturize(region, key):
     tg = t.mean(2)
     blur = np.asarray(Image.fromarray(tg.astype('uint8')).filter(ImageFilter.GaussianBlur(max(3, w / 90))), float)
     detail = tg - blur                      # relieve de las rosas
+    fm = fold_mask if h >= w else fold_mask.rotate(90, expand=True)
+    fm = cover(fm, w, h).filter(ImageFilter.GaussianBlur(max(3, w / 90) * 1.5))
+    detail *= 1 - np.clip(np.asarray(fm, float) / 255 * 3, 0, 1)
     tcol = np.asarray(tex.filter(ImageFilter.GaussianBlur(max(6, w / 25))), float)  # color suave
 
     o = np.asarray(region.convert('RGBA'), float)
@@ -48,6 +59,12 @@ def texturize(region, key):
     # papel azul: opaco, oscuro y con predominio de azul (excluye forro, rosas, sello)
     navy = (a > 200) & (b > r + 12) & (lum < 110)
     mask = np.asarray(Image.fromarray((navy * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.2)), float) / 255
+
+    # quitar las marcas de los cortes: líneas finas más claras que el papel a su alrededor
+    soft = np.asarray(region.convert('RGB').filter(ImageFilter.MedianFilter(9)), float)
+    excess = np.clip(lum - soft.mean(2) - 4, 0, None)
+    pull = np.clip(excess / 14, 0, 1)[..., None] * mask[..., None]
+    rgb = rgb * (1 - pull) + soft * pull
 
     tinted = rgb * (1 - TINT) + tcol * TINT
     out = tinted + detail[..., None] * GAIN * np.array([0.85, 0.95, 1.15])
