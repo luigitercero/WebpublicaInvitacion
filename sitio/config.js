@@ -15,13 +15,13 @@ window.BODA = {
   // Mesas de regalos: edita el texto que se muestra y pega el enlace de tu lista.
   // Si "enlace" está vacío, el texto se muestra sin enlace.
   regalos: [
-    { texto: 'Bodas Cemaco', enlace: '' },
+    { texto: 'Bodas Cemaco', enlace: 'https://www.cemaco.com/list/BodaAzurdiaEstrada06032027' },
     { texto: 'Bodas Max',    enlace: '' },
     { texto: 'Bodas Sears',  enlace: '' },
     { texto: 'Bodas Simán',  enlace: '' },
   ],
 
-  // Música de fondo. Empieza al dar "Click Aquí" en el sobre; hay un botón dorado para pausar.
+  // Música de fondo. Empieza con el primer toque del invitado (el "Click Aquí" del sobre); hay un botón dorado para pausar.
   // Opción A: enlace de SoundCloud (se usa si está lleno).
   // Opción B: tu propio archivo mp3 en sitio/assets/ (se usa si soundcloud está vacío).
   musica: {

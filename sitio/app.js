@@ -340,7 +340,7 @@
         w.bind(E.ERROR, () => { btn.hidden = true; credit.hidden = true; card.classList.remove('ask'); });
       };
       document.head.appendChild(s);
-    })).catch(() => { btn.hidden = true; });
+    }).catch(() => { btn.hidden = true; }));
     const fade = (to, ms, done) => {
       clearInterval(volT);
       let v = 0; w.getVolume(cur => { v = cur; });
@@ -357,6 +357,10 @@
       // si el navegador bloqueó el inicio, mostrar el reproductor para que el invitado toque ▶
       setTimeout(() => w.isPaused(p => { if (p && !playing) card.classList.add('ask'); }), 1600);
     };
+    // precargar el reproductor en cuanto la página termina de cargar, para que el primer toque
+    // inicie la música al instante (dentro del mismo toque, como exigen los navegadores)
+    const preload = () => setTimeout(load, 300);
+    if (document.readyState === 'complete') preload(); else addEventListener('load', preload, { once: true });
     player = {
       play: () => { if (w) start(); else load().then(() => w && start()); },
       pause: () => { if (!w) return; fade(0, 600, () => w.pause()); },
@@ -388,12 +392,19 @@
     try { localStorage.setItem('boda-musica', playing ? 'off' : 'on'); } catch {}
   });
 
-  // al abrir el sobre empieza la música (si el invitado no la apagó antes)
-  document.querySelectorAll('.open-envelope').forEach(a => a.addEventListener('click', () => {
+  // La música empieza con el primer toque del invitado (normalmente el "Click Aquí" del sobre).
+  // Los navegadores no permiten sonido antes de que la persona toque la página.
+  let started = false;
+  const firstTouch = e => {
+    if (started || (e.target.closest && e.target.closest('.music-btn, .sc-card'))) return;
+    started = true;
+    ['pointerup', 'click', 'keydown'].forEach(t => removeEventListener(t, firstTouch, true));
     let pref = 'on';
     try { pref = localStorage.getItem('boda-musica') || 'on'; } catch {}
     if (pref !== 'off' && !playing) player.play();
-  }));
+  };
+  ['pointerup', 'click', 'keydown'].forEach(t => addEventListener(t, firstTouch, true));
+  btn.addEventListener('click', () => { started = true; });
 
   // pausar al cambiar de pestaña y reanudar al volver
   let wasPlaying = false;

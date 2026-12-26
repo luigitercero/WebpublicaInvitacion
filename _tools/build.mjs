@@ -366,7 +366,7 @@ for (const pg of PAGES) {
 }
 
 const nav = PAGES.map(p => `<a href="#${p.key}" data-view="${p.key}">${p.label}</a>`).join('');
-const out = `<!doctype html>
+let out = `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -395,6 +395,8 @@ ${views}
 </body>
 </html>
 `;
+// fecha límite para confirmar (el diseño de Canva decía 10 de febrero)
+out = out.replace('antes del 10 de febrero', 'antes del 5 de febrero');
 await fs.writeFile(path.join(ROOT, 'sitio/index.html'), out);
 console.log('index.html', (out.length / 1024).toFixed(0) + 'KB');
 
