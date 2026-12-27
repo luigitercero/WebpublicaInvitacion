@@ -1,7 +1,8 @@
 // Boda civil: mismo diseño que la invitación principal, con otros datos.
 // build.mjs usa adaptModel() sobre el modelo de Canva y finish() sobre el HTML → sitio/civil/
 const LUGAR = 'Casa Loma Linda';
-const BUSCAR = encodeURIComponent('Casa Loma Linda, Guatemala');   // ← dirección exacta para Maps y Waze
+const BUSCAR = encodeURIComponent('Casa Jardín Loma Linda, San Lucas Sacatepéquez, Guatemala');   // dirección para el calendario
+const PUNTO = '14.63358%2C-90.65031';   // ← coordenadas para Google Maps y Waze (Casa Jardín Loma Linda, Aldea Chixolis)
 const SITE = 'https://luigitercero.github.io/WebpublicaInvitacion/';
 
 /** Cambia el texto de un elemento conservando su tipografía. `wide` agranda la caja para textos más largos. */
@@ -31,7 +32,7 @@ export function adaptModel(model) {
   setImg(at(inv, 28)[0], 'civil-pin.svg');
   // Recepción
   text(inv, [47], 'Casa<br>Loma Linda');
-  text(inv, [45], 'Ubicación');
+  text(inv, [45], 'San Lucas Sacatepéquez');
   text(inv, [44], '5:00 pm en adelante', { wide: 2.2 });
   // Itinerario: tres momentos en lugar de cinco
   drop(inv, 90, 92, 95, 97, 100, 102, 105, 106);
@@ -62,7 +63,7 @@ const gcal = 'https://calendar.google.com/calendar/render?' + [
 
 export const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Boda Maria Jose y Luis//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
   'BEGIN:VEVENT', 'UID:civil-20270109@boda-mariajose-luis', 'DTSTAMP:20261227T000000Z', 'DTSTART:20270109T203000Z', 'DTEND:20270110T020000Z',
-  'SUMMARY:Boda civil de María José & Luis', `LOCATION:${LUGAR}\\, Guatemala`, `DESCRIPTION:${evento.replace(/,/g, '\\,')}`,
+  'SUMMARY:Boda civil de María José & Luis', 'LOCATION:Casa Jardín Loma Linda\\, Aldea Chixolis\\, San Lucas Sacatepéquez\\, Guatemala', `DESCRIPTION:${evento.replace(/,/g, '\\,')}`,
   'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana es la boda civil de María José & Luis', 'END:VALARM',
   'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 
@@ -75,7 +76,7 @@ export function finish(html) {
   rep(/(og:description" content=")[^"]*/, (_, a) => `${a}09 de enero de 2027 · ${LUGAR}`);
   rep(/(og:url" content=")[^"]*/, `$1${SITE}civil/`);
   rep(/Nuestra boda · 6 de marzo de 2027, Ciudad de Guatemala/, `Nuestra boda civil · 9 de enero de 2027, ${LUGAR}`);
-  rep(/( class="hit map-link" href=")[^"]*(" data-waze=")[^"]*(" data-place=")[^"]*/g, `$1https://www.google.com/maps/search/?api=1&query=${BUSCAR}$2https://waze.com/ul?q=${BUSCAR}&navigate=yes$3${LUGAR}`);
+  rep(/( class="hit map-link" href=")[^"]*(" data-waze=")[^"]*(" data-place=")[^"]*/g, `$1https://www.google.com/maps/search/?api=1&query=${PUNTO}$2https://waze.com/ul?ll=${PUNTO}&navigate=yes$3${LUGAR}`);
   rep(/Cómo llegar a la iglesia/, 'Cómo llegar a la ceremonia');
   rep(/https:\/\/calendar\.google\.com[^"]*/, gcal);
   rep(/href="boda\.ics" download="[^"]*"/, 'href="boda-civil.ics" download="Boda-Civil-MariaJose-Luis.ics"');
