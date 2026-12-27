@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boda Maria Jose y Luis//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:civil-20270109@boda-mariajose-luis
+DTSTAMP:20261227T000000Z
+DTSTART:20270109T203000Z
+DTEND:20270110T020000Z
+SUMMARY:Boda civil de María José & Luis
+LOCATION:Casa Loma Linda\, Guatemala
+DESCRIPTION:Llegada 2:30 pm. Ceremonia civil de 3:00 a 4:00 pm. Recepción y comida de 5:00 pm en adelante. Código de vestimenta: formal.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda civil de María José & Luis
+END:VALARM
+END:VEVENT
+END:VCALENDAR

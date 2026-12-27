@@ -41,7 +41,7 @@ Cada confirmación se guarda como una fila en una Hoja de cálculo de Google. Ad
 **`Confirmaciones Boda.xlsx`** en tu Google Drive, que se abre directo en Excel. Si instalas Google Drive para escritorio,
 lo tendrás también en tu Mac.
 
-Columnas: Fecha, Nombre, ¿Asistirá?, Personas, Nombres de asistentes, Pases en la invitación e Invitado (enlace).
+Columnas: Fecha, Nombre, ¿Asistirá?, Personas, Nombres de asistentes, Pases en la invitación, Invitado (enlace) y Evento.
 
 1. Crea una Hoja de cálculo de Google, por ejemplo "Confirmaciones Boda".
 2. Ve a *Extensiones → Apps Script*, pega el contenido de [`rsvp/Code.gs`](rsvp/Code.gs) y guarda.
@@ -106,13 +106,13 @@ Hay una versión de la invitación para cada número de pases. Comparte con cada
 
 ## Boda civil
 
-Invitación aparte, en `sitio/civil/` (se abre en `…/WebpublicaInvitacion/civil/`). La página principal no la enlaza y los
-buscadores no la muestran, pero cualquiera que tenga el enlace puede abrirla.
+Invitación aparte con el mismo diseño, en `sitio/civil/` (se abre en `…/WebpublicaInvitacion/civil/`). La página principal
+no la enlaza y los buscadores no la muestran, pero cualquiera que tenga el enlace puede abrirla.
 
-- **Datos:** fecha, hora, lugar, vestimenta y WhatsApp se editan en `sitio/civil/config.js`. Lo vacío sale "por confirmar" o se oculta.
-- **Por familia:** `civil/?para=Familia%20López&pases=3`.
-- **Confirmación:** dos botones que abren WhatsApp con el mensaje listo; aparecen al llenar `whatsapp`.
-- **Vista previa al compartir:** `sitio/assets/og-civil.jpg`, que se regenera con `_tools/civil-shots.mjs`.
+- **Textos, horarios, lugar y mapa:** en `_tools/civil.mjs`. Después corre `node _tools/build.mjs --civil`.
+- **Cuenta regresiva, regalos, música y confirmaciones:** en `sitio/civil/config.js`.
+- **Pases:** `civil/pases-1.html` … `civil/pases-6.html`, y también `?para=Familia%20López`.
+- La hoja de confirmaciones tiene la columna **Evento** para distinguir la civil de la religiosa.
 
 ## Versión para celular
 

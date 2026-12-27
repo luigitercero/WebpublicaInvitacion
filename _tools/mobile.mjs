@@ -95,7 +95,7 @@ const NATIVES = {
     const inBanner = it => it.cx >= 31 && it.cx <= 682 && it.cy >= 3402 && it.cy <= 3764;
     const plain = it => (function f(ns) { return ns.map(n => n.kids ? f(n.kids) : (n.br ? ' ' : (n.html || n.t || ''))).join(''); })(it.nodes).replace(/<br>/g, ' ').replace(/\s+/g, ' ').trim();
     const texts = items.filter(it => it.type === 'text' && inBanner(it));
-    const times = texts.filter(t => /^\d{1,2}:\d{2}$/.test(plain(t))).sort((a, b) => a.cx - b.cx);
+    const times = texts.filter(t => /^\d{1,2}:\d{2}( [ap]m)?$/.test(plain(t))).sort((a, b) => a.cx - b.cx);
     const labels = texts.filter(t => /^[A-ZÁÉÍÓÚÑ ]+$/.test(plain(t)) && !/Itinerario/i.test(plain(t))).sort((a, b) => a.cx - b.cx);
     const icons = items.filter(it => it.type === 'img' && inBanner(it) && it.w < 120 && it.cy > 3620).sort((a, b) => a.cx - b.cx);
     const rows = times.map((t, i) => `

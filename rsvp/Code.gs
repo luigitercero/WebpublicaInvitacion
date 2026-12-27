@@ -14,7 +14,7 @@
  *  5. (Opcional) Ejecuta una vez la función "probar" para ver una fila de ejemplo y el .xlsx creado.
  */
 const NOMBRE_EXCEL = 'Confirmaciones Boda.xlsx';
-const ENCABEZADOS = ['Fecha', 'Nombre', '¿Asistirá?', 'Personas', 'Nombres de asistentes', 'Pases en la invitación', 'Invitado (enlace)'];
+const ENCABEZADOS = ['Fecha', 'Nombre', '¿Asistirá?', 'Personas', 'Nombres de asistentes', 'Pases en la invitación', 'Invitado (enlace)', 'Evento'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -48,6 +48,7 @@ function guardarFila_(d) {
     limpiar(d.asistentes),
     limpiar(d.pases_invitacion),
     limpiar(d.invitado),
+    limpiar(d.evento),
   ]);
   hoja.getRange(hoja.getLastRow(), 1).setNumberFormat('dd/mm/yyyy hh:mm');
   SpreadsheetApp.flush();

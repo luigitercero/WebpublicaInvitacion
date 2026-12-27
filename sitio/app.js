@@ -213,6 +213,7 @@
       data.fecha_envio = new Date().toISOString();
       data.pases_invitacion = pases || '';
       data.invitado = q.get('para') || '';
+      data.evento = cfg.evento || 'Boda religiosa';
       const btn = form.querySelector('button');
       btn.disabled = true; msg.textContent = 'Enviando…';
       try {
@@ -222,7 +223,7 @@
           msg.textContent = '¡Gracias! Recibimos tu confirmación 💌';
           form.reset();
         } else if (whatsapp) {
-          const text = `Confirmación boda María José & Luis\nNombre: ${data.nombre}\n¿Asistirá?: ${data.asistira}\nPersonas: ${data.personas}\nAsistentes: ${data.asistentes}`;
+          const text = `Confirmación ${(cfg.evento || 'boda').toLowerCase()} María José & Luis\nNombre: ${data.nombre}\n¿Asistirá?: ${data.asistira}\nPersonas: ${data.personas}\nAsistentes: ${data.asistentes}`;
           open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
           msg.textContent = 'Se abrió WhatsApp para enviar tu confirmación.';
         } else {

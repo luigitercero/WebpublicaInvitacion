@@ -1,10 +1,15 @@
 // Genera sitio/index.html a partir de _extract/model.json
+// Con --civil genera la invitación de la boda civil en sitio/civil/ (datos en _tools/civil.mjs)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { MOBILE, assign, tagFirst, overlayBox, layoutHtml } from './mobile.mjs';
+import { adaptModel, finish, ICS } from './civil.mjs';
+
+const CIVIL = process.argv.includes('--civil');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const model = JSON.parse(await fs.readFile(path.join(ROOT, '_extract/model.json'), 'utf8'));
+if (CIVIL) adaptModel(model);
 // sobres con textura de rosas en relieve (generados por _tools/envelope_texture.py)
 const ENVELOPES = JSON.parse(await fs.readFile(path.join(ROOT, '_extract/envelope-overrides.json'), 'utf8').catch(() => '{}'));
 
@@ -397,7 +402,13 @@ ${views}
 `;
 // fecha límite para confirmar (el diseño de Canva decía 10 de febrero)
 out = out.replace('antes del 10 de febrero', 'antes del 5 de febrero');
-await fs.writeFile(path.join(ROOT, 'sitio/index.html'), out);
+const DIR = path.join(ROOT, CIVIL ? 'sitio/civil' : 'sitio');
+const FECHA = CIVIL ? 'Boda civil · 09 de enero de 2027' : '06 de marzo de 2027';
+if (CIVIL) {
+  out = finish(out);
+  await fs.writeFile(path.join(DIR, 'boda-civil.ics'), ICS);
+}
+await fs.writeFile(path.join(DIR, 'index.html'), out);
 console.log('index.html', (out.length / 1024).toFixed(0) + 'KB');
 
 // Versiones por número de pases: pases-1.html … pases-6.html (mismo sitio, con el número ya puesto)
@@ -406,7 +417,7 @@ for (let n = 1; n <= 6; n++) {
   const v = out
     .replace('<script src="config.js"></script>', `<script>window.BODA_PASES = ${n};</script>\n<script src="config.js"></script>`)
     .replace(/<title>[^<]*<\/title>/, `<title>María José & Luis · Hemos reservado ${txt} para ti</title>`)
-    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="06 de marzo de 2027 · Hemos reservado ${txt} para ti">`);
-  await fs.writeFile(path.join(ROOT, `sitio/pases-${n}.html`), v);
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${FECHA} · Hemos reservado ${txt} para ti">`);
+  await fs.writeFile(path.join(DIR, `pases-${n}.html`), v);
 }
 console.log('versiones pases-1 … pases-6');
