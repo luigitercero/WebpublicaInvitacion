@@ -104,6 +104,16 @@ Hay una versión de la invitación para cada número de pases. Comparte con cada
 - La página principal (`index.html`) muestra 1 pase. Ahí también funciona `?pases=8` si alguna vez necesitas más de 6.
 - Para regenerar las versiones, corre `node _tools/build.mjs`, que crea `index.html` y `pases-1…6.html`.
 
+## Boda civil
+
+Invitación aparte, en `sitio/civil/` (se abre en `…/WebpublicaInvitacion/civil/`). La página principal no la enlaza y los
+buscadores no la muestran, pero cualquiera que tenga el enlace puede abrirla.
+
+- **Datos:** fecha, hora, lugar, vestimenta y WhatsApp se editan en `sitio/civil/config.js`. Lo vacío sale "por confirmar" o se oculta.
+- **Por familia:** `civil/?para=Familia%20López&pases=3`.
+- **Confirmación:** dos botones que abren WhatsApp con el mensaje listo; aparecen al llenar `whatsapp`.
+- **Vista previa al compartir:** `sitio/assets/og-civil.jpg`, que se regenera con `_tools/civil-shots.mjs`.
+
 ## Versión para celular
 
 En pantallas de hasta 700 px el sitio se reacomoda solo:

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María José & Luis · Boda civil</title>
+<meta name="description" content="María José y Luis Estuardo te invitan a acompañarlos en su boda civil.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="María José & Luis · Nuestra boda civil">
+<meta property="og:description" content="Queremos que estés con nosotros cuando firmemos nuestro sí.">
+<meta property="og:image" content="https://luigitercero.github.io/WebpublicaInvitacion/assets/og-civil.jpg">
+<meta property="og:url" content="https://luigitercero.github.io/WebpublicaInvitacion/civil/">
+<meta name="theme-color" content="#0E1C33">
+<link rel="preload" href="../assets/fonts/GreatVibes-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="civil.css">
+</head>
+<body>
+<main>
+  <section class="mesa">
+    <article class="acta">
+      <img class="rosas" src="../assets/img/c2564ed8cf03bd2c899ddf03debbb132.webp" alt="" width="568" height="693">
+      <h1>Nuestra boda civil</h1>
+      <p class="para" id="para" hidden></p>
+      <p class="intro">Queremos que estés con nosotros cuando firmemos nuestro sí.</p>
+
+      <div class="firmas">
+        <p class="firma"><span class="nombre">María José</span><span class="rol">Contrayente</span></p>
+        <p class="firma"><span class="nombre">Luis Estuardo</span><span class="rol">Contrayente</span></p>
+      </div>
+
+      <p class="fecha" id="fecha-acta">Fecha por confirmar</p>
+      <img class="sello" src="../assets/img/abb760c8fd53fc8782e27293a68f586e.webp" alt="Sello de cera con las iniciales de los novios" width="800" height="800">
+    </article>
+  </section>
+
+  <section class="detalles">
+    <div class="ancho">
+      <figure><img src="../assets/img/f5d338dbf111e94e06ee258720fe3c8e.webp" alt="María José y Luis tomados de la mano" width="533" height="800" loading="lazy"></figure>
+      <div class="datos">
+        <h2>Te esperamos</h2>
+        <dl>
+          <div><dt>Día</dt><dd id="dia">Por confirmar</dd></div>
+          <div><dt>Hora</dt><dd id="hora">Por confirmar</dd></div>
+          <div><dt>Lugar</dt><dd><span id="lugar">Por confirmar</span><small id="direccion" hidden></small></dd></div>
+          <div id="fila-vestimenta" hidden><dt>Vestimenta</dt><dd id="vestimenta"></dd></div>
+        </dl>
+        <p id="despues" hidden></p>
+        <p class="acciones">
+          <a id="maps" target="_blank" rel="noopener" hidden>Abrir en Google Maps</a>
+          <a id="waze" target="_blank" rel="noopener" hidden>Abrir en Waze</a>
+          <a id="gcal" target="_blank" rel="noopener" hidden>Agregar a Google Calendar</a>
+          <a id="ics" download="boda-civil.ics" hidden>Apple · Outlook</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="confirma">
+    <h2>¿Nos acompañas?</h2>
+    <p id="pases" hidden></p>
+    <p id="confirma-texto">Cuéntanos si podrás venir.</p>
+    <p class="acciones" id="rsvp" hidden>
+      <a class="si" id="si" target="_blank" rel="noopener">Sí, ahí estaré</a>
+      <a id="no" target="_blank" rel="noopener">No podré ir</a>
+    </p>
+    <p class="cierre">Con todo nuestro amor,<span>María José &amp; Luis</span></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="civil.js"></script>
+</body>
+</html>
