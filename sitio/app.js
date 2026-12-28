@@ -404,17 +404,21 @@
   const TOUCH = ['click', 'keydown'];   // click cuenta como toque válido en todos los navegadores
   let started = false;
   const firstTouch = e => {
-    if (started || (e.target.closest && e.target.closest('.music-btn, .sc-card'))) return;
+    if (started || (e.target.closest && e.target.closest('.music-btn, .sc-card' + (m.siempreAlAbrir ? ', #inicio' : '')))) return;
     started = true;
     TOUCH.forEach(t => removeEventListener(t, firstTouch, true));
     let pref = 'on';
     try { pref = localStorage.getItem('boda-musica') || 'on'; } catch {}
-    if (e.target.closest && e.target.closest('#entrada')) pref = 'on';   // abrir el sobre siempre inicia la música
     if (pref !== 'off' && (!playing || !player.sounding())) player.play();
   };
   const listen = () => TOUCH.forEach(t => addEventListener(t, firstTouch, true));
   listen();
-  btn.addEventListener('click', () => { started = true; });
+  let touched = false;   // el invitado ya usó el botón dorado en esta visita: manda su elección
+  btn.addEventListener('click', () => { started = true; touched = true; });
+  const inicio = document.getElementById('inicio');
+  if (m.siempreAlAbrir && inicio) inicio.addEventListener('click', () => {
+    if (!touched && !playing) player.play();
+  });
 
   // pausar al cambiar de pestaña y reanudar al volver
   let wasPlaying = false;

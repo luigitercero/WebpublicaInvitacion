@@ -20,10 +20,11 @@ window.BODA = {
     { texto: 'Bodas Cemaco', enlace: 'https://www.cemaco.com/list/BodaAzurdiaEstrada06032027' },
   ],
 
-  // Música de fondo. Empieza con el toque que abre la invitación; hay un botón dorado para pausar.
+  // Música de fondo. Empieza al tocar el sobre de Inicio ("Click Aquí"); hay un botón dorado para pausar.
   // Opción A: enlace de SoundCloud (se usa si está lleno).
   // Opción B: tu propio archivo mp3 en sitio/assets/ (se usa si soundcloud está vacío).
   musica: {
+    siempreAlAbrir: true,   // tocar la pantalla del sobre la inicia aunque se haya apagado en otra visita
     soundcloud: 'https://soundcloud.com/m-b-43/beauty-and-the-beast-la-bella',
     archivo: 'assets/musica.mp3',
     volumen: 0.35,      // de 0 a 1

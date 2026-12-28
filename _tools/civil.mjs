@@ -113,15 +113,6 @@ export function finish(html) {
   rep(/sugerencias en los enlaces\./, 'sugerencias en el enlace.');
   rep(/¿Podrás asistir a nuestra boda\?/, '¿Podrás asistir a nuestra boda civil?');
   rep(/<\/head>/, '<link rel="stylesheet" href="civil.css?v=5"></head>');
-  // pantalla de entrada: el toque para abrir también inicia la música (sitio/civil/entrada.js)
-  rep(/<body>/, `<body>
-<noscript><style>.entrada { display: none; }</style></noscript>
-<button class="entrada" id="entrada" type="button" aria-label="Abrir la invitación a la boda civil de María José y Luis">
-  <span class="en-solapa"></span>
-  <img class="en-sello" src="assets/img/abb760c8fd53fc8782e27293a68f586e.webp" alt="" width="800" height="800">
-  <span class="en-texto"><span class="en-nombres">María José &amp; Luis</span><span class="en-boda">Nuestra boda civil</span><span class="en-para" hidden></span><span class="en-toca">Toca para abrir la invitación</span></span>
-</button>`);
-  rep(/<script src="app\.js">/, '<script src="entrada.js"></script>\n<script src="app.js">');
   // la página vive en sitio/civil/ y comparte imágenes, estilos y programa con la principal
   html = html.replace(/(["(])(assets\/|fonts\.css|styles\.css|app\.js)/g, '$1../$2');
   return html;
