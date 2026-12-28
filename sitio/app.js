@@ -320,6 +320,7 @@
     btn.hidden = false;   // el botón se muestra desde el inicio; el reproductor se carga al usarlo
 
     // El reproductor de SoundCloud (≈1 MB) solo se descarga cuando el invitado abre el sobre o toca el botón
+    // w solo se asigna cuando el reproductor avisa que está listo: antes de eso ignora play()
     let w = null, volT, loading = null, sounding = false;
     const load = () => loading || (loading = new Promise((resolve, reject) => {
       const iframe = document.createElement('iframe');
@@ -332,14 +333,15 @@
       s.src = 'https://w.soundcloud.com/player/api.js';
       s.onerror = reject;
       s.onload = () => {
-        w = window.SC.Widget(iframe);
+        const sc = window.SC.Widget(iframe);
         const E = window.SC.Widget.Events;
-        w.bind(E.READY, () => { credit.hidden = false; w.setVolume(0); resolve(); });
-        w.bind(E.PLAY_PROGRESS, e => { if (e && e.currentPosition > 0) sounding = true; });
-        w.bind(E.PLAY, () => { playing = true; setUi(); card.classList.remove('ask'); w.setVolume(target * 100); });
-        w.bind(E.PAUSE, () => { playing = false; setUi(); });
-        w.bind(E.FINISH, () => { w.seekTo(0); w.play(); });   // repetir
-        w.bind(E.ERROR, () => { btn.hidden = true; credit.hidden = true; card.classList.remove('ask'); });
+        sc.bind(E.READY, () => { w = sc; credit.hidden = false; w.setVolume(0); resolve(); });
+        // solo el avance de la canción demuestra que suena: PLAY también llega cuando el navegador la bloquea
+        sc.bind(E.PLAY_PROGRESS, e => { if (playing && e && e.currentPosition > 0) { sounding = true; card.classList.remove('ask'); } });
+        sc.bind(E.PLAY, () => { playing = true; setUi(); sc.setVolume(target * 100); });
+        sc.bind(E.PAUSE, () => { playing = false; sounding = false; setUi(); });
+        sc.bind(E.FINISH, () => { sc.seekTo(0); sc.play(); });   // repetir
+        sc.bind(E.ERROR, () => { btn.hidden = true; credit.hidden = true; card.classList.remove('ask'); });
       };
       document.head.appendChild(s);
     }).catch(() => { btn.hidden = true; }));
@@ -357,7 +359,7 @@
     const start = () => {
       w.play(); w.setVolume(0); fade(target * 100, 1500);
       // si el navegador bloqueó el inicio, mostrar el reproductor para que el invitado toque ▶
-      setTimeout(() => w.isPaused(p => { if (p && !playing) card.classList.add('ask'); }), 1600);
+      setTimeout(() => { if (!sounding) card.classList.add('ask'); }, 2500);
     };
     // precargar el reproductor en cuanto la página termina de cargar, para que el primer toque
     // inicie la música al instante (dentro del mismo toque, como exigen los navegadores)
@@ -366,13 +368,12 @@
     player = {
       play: () => { if (w) start(); else load().then(() => w && start()); },
       pause: () => { if (!w) return; fade(0, 600, () => w.pause()); },
-      // intento al entrar: si el navegador lo bloquea no muestra nada y espera el primer toque
-      auto: () => load().then(() => { if (w && !started) { w.play(); w.setVolume(0); fade(target * 100, 1500); } }),
       sounding: () => sounding,
     };
   } else {
     const audio = new Audio(m.archivo);
     audio.loop = true; audio.preload = 'none'; audio.volume = 0;
+    addEventListener('load', () => { audio.preload = 'auto'; audio.load(); }, { once: true });
     fetch(m.archivo, { method: 'HEAD' }).then(r => { if (r.ok) btn.hidden = false; }).catch(() => {});
     let fadeT;
     const fade = (to, ms, done) => {
@@ -387,9 +388,8 @@
     audio.addEventListener('play', () => { playing = true; setUi(); });
     audio.addEventListener('pause', () => { playing = false; setUi(); });
     player = {
-      play: () => audio.play().then(() => fade(target, 1200)).catch(() => {}),
+      play: () => audio.play().then(() => fade(target, 1200)).catch(() => { started = false; listen(); }),
       pause: () => fade(0, 600, () => audio.pause()),
-      auto: () => audio.play().then(() => fade(target, 1200)).catch(() => {}),
       sounding: () => !audio.paused,
     };
   }
@@ -401,24 +401,20 @@
 
   // La música empieza con el primer toque del invitado (normalmente el "Click Aquí" del sobre).
   // Los navegadores no permiten sonido antes de que la persona toque la página.
+  const TOUCH = ['click', 'keydown'];   // click cuenta como toque válido en todos los navegadores
   let started = false;
   const firstTouch = e => {
     if (started || (e.target.closest && e.target.closest('.music-btn, .sc-card'))) return;
     started = true;
-    ['pointerup', 'click', 'keydown'].forEach(t => removeEventListener(t, firstTouch, true));
+    TOUCH.forEach(t => removeEventListener(t, firstTouch, true));
     let pref = 'on';
     try { pref = localStorage.getItem('boda-musica') || 'on'; } catch {}
+    if (e.target.closest && e.target.closest('#entrada')) pref = 'on';   // abrir el sobre siempre inicia la música
     if (pref !== 'off' && (!playing || !player.sounding())) player.play();
   };
-  ['pointerup', 'click', 'keydown'].forEach(t => addEventListener(t, firstTouch, true));
+  const listen = () => TOUCH.forEach(t => addEventListener(t, firstTouch, true));
+  listen();
   btn.addEventListener('click', () => { started = true; });
-
-  // alEntrar: intenta sonar en cuanto abre la página (algunos navegadores lo permiten; la mayoría espera el primer toque)
-  if (m.alEntrar) {
-    let pref = 'on';
-    try { pref = localStorage.getItem('boda-musica') || 'on'; } catch {}
-    if (pref !== 'off') player.auto();
-  }
 
   // pausar al cambiar de pestaña y reanudar al volver
   let wasPlaying = false;

@@ -2,6 +2,7 @@
 // Con --civil genera la invitación de la boda civil en sitio/civil/ (datos en _tools/civil.mjs)
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { MOBILE, assign, tagFirst, overlayBox, layoutHtml } from './mobile.mjs';
 import { adaptModel, adaptOverlays, finish, ICS } from './civil.mjs';
 
@@ -408,6 +409,10 @@ const DIR = path.join(ROOT, CIVIL ? 'sitio/civil' : 'sitio');
 const FECHA = CIVIL ? 'Boda civil · 09 de enero de 2027' : '06 de marzo de 2027';
 if (CIVIL) {
   out = finish(out);
+  for (const [, ref] of out.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))[^"]*"/g)) {
+    const v = createHash('sha1').update(await fs.readFile(path.join(DIR, ref))).digest('hex').slice(0, 8);
+    out = out.replace(new RegExp(`"${ref.replaceAll('.', '\\.')}(\\?[^"]*)?"`), `"${ref}?v=${v}"`);
+  }
   await fs.writeFile(path.join(DIR, 'boda-civil.ics'), ICS);
 }
 await fs.writeFile(path.join(DIR, 'index.html'), out);
@@ -417,7 +422,7 @@ console.log('index.html', (out.length / 1024).toFixed(0) + 'KB');
 for (let n = 1; n <= 6; n++) {
   const txt = n === 1 ? '1 pase' : `${n} pases`;
   const v = out
-    .replace('<script src="config.js"></script>', `<script>window.BODA_PASES = ${n};</script>\n<script src="config.js"></script>`)
+    .replace(/<script src="config\.js/, `<script>window.BODA_PASES = ${n};</script>\n$&`)
     .replace(/<title>[^<]*<\/title>/, `<title>María José & Luis · Hemos reservado ${txt} para ti</title>`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${FECHA} · Hemos reservado ${txt} para ti">`);
   await fs.writeFile(path.join(DIR, `pases-${n}.html`), v);
