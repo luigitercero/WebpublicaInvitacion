@@ -8,7 +8,7 @@ window.BODA = {
   // 2) Si no, se abre WhatsApp con el mensaje listo para enviar al número indicado.
   rsvp: {
     // URL de la "Aplicación web" de Google Apps Script (ver rsvp/Code.gs y README)
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbxaCxgaZLyL3L8pa5ZdYB5-Ui7QaZe3FWZqJEVcZpTwzHAnoswt9GahxUc430NYKJUd/exec',
     whatsapp: '', // ejemplo: '50212345678' (código de país + número, sin + ni espacios)
   },
 
