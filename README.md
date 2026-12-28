@@ -47,7 +47,8 @@ Columnas: Fecha, Nombre, ¿Asistirá?, Personas, Nombres de asistentes, Pases en
 2. Ve a *Extensiones → Apps Script*, pega el contenido de [`rsvp/Code.gs`](rsvp/Code.gs) y guarda.
 3. Ve a *Implementar → Nueva implementación → Aplicación web*. Elige *Ejecutar como: Yo* y *Acceso: Cualquier persona*, luego Implementar y Autorizar.
 4. Copia la URL que termina en `/exec` y pégala en `sitio/config.js`, en `rsvp.endpoint`.
-5. Opcional: en Apps Script, ejecuta la función `probar` para ver una fila de ejemplo y el `.xlsx` creado.
+5. En Apps Script, ejecuta una vez la función `crearHojas`: deja listas las hojas **Boda civil** y **Boda religiosa** y crea el `.xlsx`.
+6. Si cambias el código después: *Implementar → Administrar implementaciones → Editar → Nueva versión* (la URL se conserva).
 
 ## Mesas de regalos (editables)
 
@@ -113,7 +114,7 @@ no la enlaza y los buscadores no la muestran, pero cualquiera que tenga el enlac
 - **Cuenta regresiva, regalos, música y confirmaciones:** en `sitio/civil/config.js`.
 - **Música:** empieza al tocar el sobre de Inicio ("Click Aquí"). En iPhone, SoundCloud puede pedir otro toque en ▶; para evitarlo, pon un mp3 en `sitio/civil/assets/musica.mp3` y deja `soundcloud: ''`.
 - **Pases:** `civil/pases-1.html` … `civil/pases-6.html`, y también `?para=Familia%20López`.
-- La hoja de confirmaciones tiene la columna **Evento** para distinguir la civil de la religiosa.
+- Cada boda guarda sus confirmaciones en su propia hoja del mismo libro: **Boda civil** y **Boda religiosa**.
 
 ## Versión para celular
 
