@@ -22,11 +22,6 @@ const tarjeta = (cls) => `<article class="civil-card${cls}">
     <p class="cc-at">Te esperamos en</p>
     <h3>Casa <span>Loma&nbsp;Linda</span></h3>
     <a class="cc-map map-link" href="${GOOGLE_MAPS}" data-waze="${WAZE}" data-place="${LUGAR}" target="_blank" rel="noopener" aria-label="Ubicación: San Lucas Sacatepéquez">San Lucas Sacatepéquez</a>
-    <dl class="cc-times">
-      <div><dt>Llegada</dt><dd>2:30 pm</dd></div>
-      <div><dt>Ceremonia civil</dt><dd>3:00 a 4:00 pm</dd></div>
-      <div><dt>Recepción y comida</dt><dd>5:00 pm en adelante</dd></div>
-    </dl>
   </div></div>
   <div class="cc-toast">
     <img class="cc-roses" src="assets/img/80183c705c2ed7d7b0a79c6098f3c7d2.webp" alt="" width="566" height="392">
@@ -38,7 +33,7 @@ const tarjeta = (cls) => `<article class="civil-card${cls}">
 /** Escritorio: quita los enlaces de mapa de las dos tarjetas originales y pone la tarjeta única. */
 export function adaptOverlays(overlays) {
   overlays[INVITA] = [
-    `<div class="el civil-wrap" style="left:57px;top:1040px;width:910px;height:1010px">${tarjeta('')}</div>`,
+    `<div class="el civil-wrap" style="left:57px;top:1096px;width:910px;height:930px">${tarjeta('')}</div>`,
     ...overlays[INVITA].filter(o => !o.includes('map-link')),
   ];
 }
@@ -117,7 +112,7 @@ export function finish(html) {
   rep(/<li class="el-regalo" data-regalo="[123]">.*\n\s*/g, '');
   rep(/sugerencias en los enlaces\./, 'sugerencias en el enlace.');
   rep(/¿Podrás asistir a nuestra boda\?/, '¿Podrás asistir a nuestra boda civil?');
-  rep(/<\/head>/, '<link rel="stylesheet" href="civil.css?v=3"></head>');
+  rep(/<\/head>/, '<link rel="stylesheet" href="civil.css?v=4"></head>');
   // la página vive en sitio/civil/ y comparte imágenes, estilos y programa con la principal
   html = html.replace(/(["(])(assets\/|fonts\.css|styles\.css|app\.js)/g, '$1../$2');
   return html;

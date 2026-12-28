@@ -24,6 +24,7 @@ window.BODA = {
   // Opción A: enlace de SoundCloud (se usa si está lleno).
   // Opción B: tu propio archivo mp3 en sitio/assets/ (se usa si soundcloud está vacío).
   musica: {
+    alEntrar: true,     // intenta sonar al abrir la página; si el navegador lo bloquea, suena con el primer toque
     soundcloud: 'https://soundcloud.com/m-b-43/beauty-and-the-beast-la-bella',
     archivo: 'assets/musica.mp3',
     volumen: 0.35,      // de 0 a 1

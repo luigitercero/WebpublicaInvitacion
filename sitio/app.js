@@ -320,7 +320,7 @@
     btn.hidden = false;   // el botón se muestra desde el inicio; el reproductor se carga al usarlo
 
     // El reproductor de SoundCloud (≈1 MB) solo se descarga cuando el invitado abre el sobre o toca el botón
-    let w = null, volT, loading = null;
+    let w = null, volT, loading = null, sounding = false;
     const load = () => loading || (loading = new Promise((resolve, reject) => {
       const iframe = document.createElement('iframe');
       iframe.className = 'sc-player';
@@ -335,6 +335,7 @@
         w = window.SC.Widget(iframe);
         const E = window.SC.Widget.Events;
         w.bind(E.READY, () => { credit.hidden = false; w.setVolume(0); resolve(); });
+        w.bind(E.PLAY_PROGRESS, e => { if (e && e.currentPosition > 0) sounding = true; });
         w.bind(E.PLAY, () => { playing = true; setUi(); card.classList.remove('ask'); w.setVolume(target * 100); });
         w.bind(E.PAUSE, () => { playing = false; setUi(); });
         w.bind(E.FINISH, () => { w.seekTo(0); w.play(); });   // repetir
@@ -365,6 +366,9 @@
     player = {
       play: () => { if (w) start(); else load().then(() => w && start()); },
       pause: () => { if (!w) return; fade(0, 600, () => w.pause()); },
+      // intento al entrar: si el navegador lo bloquea no muestra nada y espera el primer toque
+      auto: () => load().then(() => { if (w && !started) { w.play(); w.setVolume(0); fade(target * 100, 1500); } }),
+      sounding: () => sounding,
     };
   } else {
     const audio = new Audio(m.archivo);
@@ -385,6 +389,8 @@
     player = {
       play: () => audio.play().then(() => fade(target, 1200)).catch(() => {}),
       pause: () => fade(0, 600, () => audio.pause()),
+      auto: () => audio.play().then(() => fade(target, 1200)).catch(() => {}),
+      sounding: () => !audio.paused,
     };
   }
 
@@ -402,10 +408,17 @@
     ['pointerup', 'click', 'keydown'].forEach(t => removeEventListener(t, firstTouch, true));
     let pref = 'on';
     try { pref = localStorage.getItem('boda-musica') || 'on'; } catch {}
-    if (pref !== 'off' && !playing) player.play();
+    if (pref !== 'off' && (!playing || !player.sounding())) player.play();
   };
   ['pointerup', 'click', 'keydown'].forEach(t => addEventListener(t, firstTouch, true));
   btn.addEventListener('click', () => { started = true; });
+
+  // alEntrar: intenta sonar en cuanto abre la página (algunos navegadores lo permiten; la mayoría espera el primer toque)
+  if (m.alEntrar) {
+    let pref = 'on';
+    try { pref = localStorage.getItem('boda-musica') || 'on'; } catch {}
+    if (pref !== 'off') player.auto();
+  }
 
   // pausar al cambiar de pestaña y reanudar al volver
   let wasPlaying = false;

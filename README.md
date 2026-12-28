@@ -111,6 +111,7 @@ no la enlaza y los buscadores no la muestran, pero cualquiera que tenga el enlac
 
 - **Textos, horarios, lugar y mapa:** en `_tools/civil.mjs`. Después corre `node _tools/build.mjs --civil`.
 - **Cuenta regresiva, regalos, música y confirmaciones:** en `sitio/civil/config.js`.
+- **Música al entrar:** `musica.alEntrar: true` intenta sonar al abrir. Si el navegador lo bloquea, suena con el primer toque.
 - **Pases:** `civil/pases-1.html` … `civil/pases-6.html`, y también `?para=Familia%20López`.
 - La hoja de confirmaciones tiene la columna **Evento** para distinguir la civil de la religiosa.
 
