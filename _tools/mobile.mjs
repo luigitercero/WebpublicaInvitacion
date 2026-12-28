@@ -73,7 +73,7 @@ export function layoutHtml(secId, secH, ctx) {
   if (!blocks) return '';
   const parts = blocks.map(b => b.r
     ? `<div class="m-region" data-region="${b.r}" data-x="${b.x}" data-y="${b.y}" data-w="${b.w}" data-h="${b.h}"></div>`
-    : NATIVES[b.native](ctx));
+    : b.html || NATIVES[b.native](ctx));
   return `<div class="m-layout" data-for="${secId}" data-h="${secH}" hidden>${parts.join('\n')}</div>`;
 }
 

@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { MOBILE, assign, tagFirst, overlayBox, layoutHtml } from './mobile.mjs';
-import { adaptModel, finish, ICS } from './civil.mjs';
+import { adaptModel, adaptOverlays, finish, ICS } from './civil.mjs';
 
 const CIVIL = process.argv.includes('--civil');
 
@@ -262,6 +262,8 @@ const OVERLAYS = {
     </form>`,
   ],
 };
+
+if (CIVIL) adaptOverlays(OVERLAYS);
 
 const PAGES = [
   { key: 'inicio', label: 'Inicio' },

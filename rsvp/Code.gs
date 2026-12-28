@@ -13,6 +13,8 @@
  *  4. Copia la URL que termina en /exec y pégala en sitio/config.js → rsvp.endpoint
  *  5. (Opcional) Ejecuta una vez la función "probar" para ver una fila de ejemplo y el .xlsx creado.
  */
+// Deja '' si el programa se abrió desde la hoja (Extensiones → Apps Script); si no, pega aquí el ID de la hoja.
+const HOJA_ID = '';
 const NOMBRE_EXCEL = 'Confirmaciones Boda.xlsx';
 const ENCABEZADOS = ['Fecha', 'Nombre', '¿Asistirá?', 'Personas', 'Nombres de asistentes', 'Pases en la invitación', 'Invitado (enlace)', 'Evento'];
 
@@ -29,8 +31,12 @@ function doPost(e) {
   }
 }
 
+function libro_() {
+  return HOJA_ID ? SpreadsheetApp.openById(HOJA_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function guardarFila_(d) {
-  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const libro = libro_();
   const hoja = libro.getSheets()[0];
   if (hoja.getLastRow() === 0) {
     hoja.appendRow(ENCABEZADOS);
@@ -56,7 +62,7 @@ function guardarFila_(d) {
 
 /** Exporta la hoja a .xlsx y reemplaza el archivo Excel en la misma carpeta de Drive. */
 function actualizarExcel_() {
-  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const libro = libro_();
   const url = 'https://docs.google.com/spreadsheets/d/' + libro.getId() + '/export?format=xlsx';
   const blob = UrlFetchApp.fetch(url, { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } })
     .getBlob().setName(NOMBRE_EXCEL);

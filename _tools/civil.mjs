@@ -1,9 +1,38 @@
 // Boda civil: mismo diseño que la invitación principal, con otros datos.
 // build.mjs usa adaptModel() sobre el modelo de Canva y finish() sobre el HTML → sitio/civil/
+import { MOBILE } from './mobile.mjs';
+
 const LUGAR = 'Casa Loma Linda';
-const BUSCAR = encodeURIComponent('Casa Jardín Loma Linda, San Lucas Sacatepéquez, Guatemala');   // dirección para el calendario
-const PUNTO = '14.63358%2C-90.65031';   // ← coordenadas para Google Maps y Waze (Casa Jardín Loma Linda, Aldea Chixolis)
+const BUSCAR = encodeURIComponent('Eventos Loma Linda, Aldea Chixolis, San Lucas Sacatepéquez, Guatemala');   // dirección para el calendario
+// Eventos Loma Linda en Google Maps. Waze abre el mismo lugar con el identificador de Google (place) y sus coordenadas
+const GOOGLE_MAPS = 'https://www.google.com/maps/place/Eventos+Loma+Linda/@14.6335835,-90.6503102,17z/data=!3m1!4b1!4m6!3m5!1s0x85890b2b87fd6871:0xe7b0b906fca4a2eb!8m2!3d14.6335835!4d-90.6503102!16s%2Fg%2F11gl0xgjyp';
+const WAZE = 'https://ul.waze.com/ul?place=ChIJcWj9hysLiYUR66Kk_Aa5sOc&ll=14.6335835%2C-90.6503102&navigate=yes';
 const SITE = 'https://luigitercero.github.io/WebpublicaInvitacion/';
+
+const INVITA = 'PB0GJM2WTlslSxWs';
+// Ceremonia y recepción son en el mismo lugar: una sola tarjeta (estilos en sitio/civil/civil.css)
+const tarjeta = (cls) => `<article class="civil-card${cls}">
+  <img class="cc-rings" src="assets/img/civil-anillos.svg" alt="" width="120" height="104">
+  <h2>Ceremonia&nbsp;civil y&nbsp;recepción</h2>
+  <p class="cc-date">Sábado 09 de enero 2027</p>
+  <p class="cc-at">Te esperamos en</p>
+  <h3>${LUGAR}</h3>
+  <p class="cc-town">San Lucas Sacatepéquez</p>
+  <dl class="cc-times">
+    <div><dt>Llegada</dt><dd>2:30 pm</dd></div>
+    <div><dt>Ceremonia civil</dt><dd>3:00 a 4:00 pm</dd></div>
+    <div><dt>Recepción y comida</dt><dd>5:00 pm en adelante</dd></div>
+  </dl>
+  <a class="cc-map map-link" href="${GOOGLE_MAPS}" data-waze="${WAZE}" data-place="${LUGAR}" target="_blank" rel="noopener"><img src="assets/img/civil-pin.svg" alt="" width="28" height="38">Ubicación</a>
+</article>`;
+
+/** Escritorio: quita los enlaces de mapa de las dos tarjetas originales y pone la tarjeta única. */
+export function adaptOverlays(overlays) {
+  overlays[INVITA] = [
+    `<div class="el civil-wrap" style="left:142px;top:1030px;width:740px;height:580px">${tarjeta('')}</div>`,
+    ...overlays[INVITA].filter(o => !o.includes('map-link')),
+  ];
+}
 
 /** Cambia el texto de un elemento conservando su tipografía. `wide` agranda la caja para textos más largos. */
 function setText(it, html, { wide = 1, scale = 1, ...pos } = {}) {
@@ -24,16 +53,14 @@ export function adaptModel(model) {
   text(ini, [10, 11], 'nuestra boda civil', { wide: 1.5, scale: .88 });
 
   text(inv, [14], 'Con la bendición de<br>nuestros padres');
-  // Ceremonia
-  text(inv, [31], 'CIVIL');
-  text(inv, [34], '09 de enero 2027');
-  text(inv, [36], `${LUGAR}<br>3:00 a 4:00 pm`);
-  setImg(at(inv, 27)[0], 'civil-anillos.svg');
-  setImg(at(inv, 28)[0], 'civil-pin.svg');
-  // Recepción
-  text(inv, [47], 'Casa<br>Loma Linda');
-  text(inv, [45], 'San Lucas Sacatepéquez');
-  text(inv, [44], '5:00 pm en adelante', { wide: 2.2 });
+  // "Detalles del evento" en corinto
+  const corinto = (ns) => ns.forEach(n => { if (n.kids) corinto(n.kids); else if (n.col && !/^rgba\(.*, 0\)$/.test(n.col)) { n.col = n.fill = 'rgb(110, 26, 43)'; } });
+  at(inv, 137, 138, 139).forEach(i => corinto(i.nodes));
+  // Tarjetas de Ceremonia y Recepción: las reemplaza la tarjeta única; el círculo de las copas queda centrado debajo
+  inv.items = inv.items.filter(i => !(i.z >= 23 && i.z <= 48));
+  inv.bgs = inv.bgs.filter(b => !(b.cy > 1000 && b.cy < 1620 || (b.cx > 480 && b.cx < 980 && b.cy > 1200 && b.cy < 2000)));
+  at(inv, 50, 52, 53, 54, 55, 56, 57).forEach(i => { i.cx += 224; });
+  MOBILE[INVITA] = MOBILE[INVITA].filter(b => b.r !== 'd').map(b => b.r === 'c' ? { html: tarjeta(' m-card m-reveal m-rise') } : b.r === 'e' ? { ...b, x: b.x + 224 } : b);
   // Itinerario: tres momentos en lugar de cinco
   drop(inv, 90, 92, 95, 97, 100, 102, 105, 106);
   const label = at(inv, 96)[0];
@@ -63,7 +90,7 @@ const gcal = 'https://calendar.google.com/calendar/render?' + [
 
 export const ICS = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Boda Maria Jose y Luis//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
   'BEGIN:VEVENT', 'UID:civil-20270109@boda-mariajose-luis', 'DTSTAMP:20261227T000000Z', 'DTSTART:20270109T203000Z', 'DTEND:20270110T020000Z',
-  'SUMMARY:Boda civil de María José & Luis', 'LOCATION:Casa Jardín Loma Linda\\, Aldea Chixolis\\, San Lucas Sacatepéquez\\, Guatemala', `DESCRIPTION:${evento.replace(/,/g, '\\,')}`,
+  'SUMMARY:Boda civil de María José & Luis', 'LOCATION:Eventos Loma Linda\\, Aldea Chixolis\\, San Lucas Sacatepéquez\\, Guatemala', `DESCRIPTION:${evento.replace(/,/g, '\\,')}`,
   'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Mañana es la boda civil de María José & Luis', 'END:VALARM',
   'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 
@@ -76,15 +103,13 @@ export function finish(html) {
   rep(/(og:description" content=")[^"]*/, (_, a) => `${a}09 de enero de 2027 · ${LUGAR}`);
   rep(/(og:url" content=")[^"]*/, `$1${SITE}civil/`);
   rep(/Nuestra boda · 6 de marzo de 2027, Ciudad de Guatemala/, `Nuestra boda civil · 9 de enero de 2027, ${LUGAR}`);
-  rep(/( class="hit map-link" href=")[^"]*(" data-waze=")[^"]*(" data-place=")[^"]*/g, `$1https://www.google.com/maps/search/?api=1&query=${PUNTO}$2https://waze.com/ul?ll=${PUNTO}&navigate=yes$3${LUGAR}`);
-  rep(/Cómo llegar a la iglesia/, 'Cómo llegar a la ceremonia');
   rep(/https:\/\/calendar\.google\.com[^"]*/, gcal);
   rep(/href="boda\.ics" download="[^"]*"/, 'href="boda-civil.ics" download="Boda-Civil-MariaJose-Luis.ics"');
   rep(/Con la bendición de Dios y de nuestros padres/, 'Con la bendición de nuestros padres');
   rep(/<li class="el-regalo" data-regalo="[123]">.*\n\s*/g, '');
   rep(/sugerencias en los enlaces\./, 'sugerencias en el enlace.');
   rep(/¿Podrás asistir a nuestra boda\?/, '¿Podrás asistir a nuestra boda civil?');
-  rep(/<\/head>/, '<style>.m-timeline li { grid-template-columns: 68px 78px 1fr; } .m-timeline b { font-size: 22px; white-space: nowrap; }</style>\n</head>');
+  rep(/<\/head>/, '<link rel="stylesheet" href="civil.css"></head>');
   // la página vive en sitio/civil/ y comparte imágenes, estilos y programa con la principal
   html = html.replace(/(["(])(assets\/|fonts\.css|styles\.css|app\.js)/g, '$1../$2');
   return html;
