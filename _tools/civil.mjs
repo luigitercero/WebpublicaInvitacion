@@ -10,26 +10,35 @@ const WAZE = 'https://ul.waze.com/ul?place=ChIJcWj9hysLiYUR66Kk_Aa5sOc&ll=14.633
 const SITE = 'https://luigitercero.github.io/WebpublicaInvitacion/';
 
 const INVITA = 'PB0GJM2WTlslSxWs';
-// Ceremonia y recepción son en el mismo lugar: una sola tarjeta (estilos en sitio/civil/civil.css)
+// Ceremonia y recepción son en el mismo lugar: un solo cuadro azul, con la información en el arco
+// y el medallón de las copas integrado (estilos en sitio/civil/civil.css)
 const tarjeta = (cls) => `<article class="civil-card${cls}">
-  <img class="cc-rings" src="assets/img/civil-anillos.svg" alt="" width="120" height="104">
-  <h2>Ceremonia&nbsp;civil y&nbsp;recepción</h2>
-  <p class="cc-date">Sábado 09 de enero 2027</p>
-  <p class="cc-at">Te esperamos en</p>
-  <h3>${LUGAR}</h3>
-  <p class="cc-town">San Lucas Sacatepéquez</p>
-  <dl class="cc-times">
-    <div><dt>Llegada</dt><dd>2:30 pm</dd></div>
-    <div><dt>Ceremonia civil</dt><dd>3:00 a 4:00 pm</dd></div>
-    <div><dt>Recepción y comida</dt><dd>5:00 pm en adelante</dd></div>
-  </dl>
-  <a class="cc-map map-link" href="${GOOGLE_MAPS}" data-waze="${WAZE}" data-place="${LUGAR}" target="_blank" rel="noopener"><img src="assets/img/civil-pin.svg" alt="" width="28" height="38">Ubicación</a>
+  <header class="cc-head">
+    <h2>Ceremonia&nbsp;civil y&nbsp;recepción</h2>
+    <p class="cc-date">Sábado 09 de enero 2027</p>
+  </header>
+  <div class="cc-arch"><div class="cc-paper">
+    <img class="cc-rings" src="assets/img/civil-anillos.svg" alt="" width="120" height="104">
+    <p class="cc-at">Te esperamos en</p>
+    <h3>Casa <span>Loma&nbsp;Linda</span></h3>
+    <a class="cc-map map-link" href="${GOOGLE_MAPS}" data-waze="${WAZE}" data-place="${LUGAR}" target="_blank" rel="noopener" aria-label="Ubicación: San Lucas Sacatepéquez">San Lucas Sacatepéquez</a>
+    <dl class="cc-times">
+      <div><dt>Llegada</dt><dd>2:30 pm</dd></div>
+      <div><dt>Ceremonia civil</dt><dd>3:00 a 4:00 pm</dd></div>
+      <div><dt>Recepción y comida</dt><dd>5:00 pm en adelante</dd></div>
+    </dl>
+  </div></div>
+  <div class="cc-toast">
+    <img class="cc-roses" src="assets/img/80183c705c2ed7d7b0a79c6098f3c7d2.webp" alt="" width="566" height="392">
+    <img class="cc-cups" src="assets/img/abb62a0af3ee18b5.svg" alt="">
+    <p>¡Esperamos celebrar juntos!</p>
+  </div>
 </article>`;
 
 /** Escritorio: quita los enlaces de mapa de las dos tarjetas originales y pone la tarjeta única. */
 export function adaptOverlays(overlays) {
   overlays[INVITA] = [
-    `<div class="el civil-wrap" style="left:142px;top:1030px;width:740px;height:580px">${tarjeta('')}</div>`,
+    `<div class="el civil-wrap" style="left:57px;top:1040px;width:910px;height:1010px">${tarjeta('')}</div>`,
     ...overlays[INVITA].filter(o => !o.includes('map-link')),
   ];
 }
@@ -56,11 +65,10 @@ export function adaptModel(model) {
   // "Detalles del evento" en corinto
   const corinto = (ns) => ns.forEach(n => { if (n.kids) corinto(n.kids); else if (n.col && !/^rgba\(.*, 0\)$/.test(n.col)) { n.col = n.fill = 'rgb(110, 26, 43)'; } });
   at(inv, 137, 138, 139).forEach(i => corinto(i.nodes));
-  // Tarjetas de Ceremonia y Recepción: las reemplaza la tarjeta única; el círculo de las copas queda centrado debajo
-  inv.items = inv.items.filter(i => !(i.z >= 23 && i.z <= 48));
+  // Las tarjetas de Ceremonia y Recepción y el círculo de las copas pasan a un solo cuadro
+  inv.items = inv.items.filter(i => !(i.z >= 23 && i.z <= 57));
   inv.bgs = inv.bgs.filter(b => !(b.cy > 1000 && b.cy < 1620 || (b.cx > 480 && b.cx < 980 && b.cy > 1200 && b.cy < 2000)));
-  at(inv, 50, 52, 53, 54, 55, 56, 57).forEach(i => { i.cx += 224; });
-  MOBILE[INVITA] = MOBILE[INVITA].filter(b => b.r !== 'd').map(b => b.r === 'c' ? { html: tarjeta(' m-card m-reveal m-rise') } : b.r === 'e' ? { ...b, x: b.x + 224 } : b);
+  MOBILE[INVITA] = MOBILE[INVITA].filter(b => b.r !== 'd' && b.r !== 'e').map(b => b.r === 'c' ? { html: tarjeta(' m-card m-reveal m-rise') } : b);
   // Itinerario: tres momentos en lugar de cinco
   drop(inv, 90, 92, 95, 97, 100, 102, 105, 106);
   const label = at(inv, 96)[0];
@@ -109,7 +117,7 @@ export function finish(html) {
   rep(/<li class="el-regalo" data-regalo="[123]">.*\n\s*/g, '');
   rep(/sugerencias en los enlaces\./, 'sugerencias en el enlace.');
   rep(/¿Podrás asistir a nuestra boda\?/, '¿Podrás asistir a nuestra boda civil?');
-  rep(/<\/head>/, '<link rel="stylesheet" href="civil.css"></head>');
+  rep(/<\/head>/, '<link rel="stylesheet" href="civil.css?v=3"></head>');
   // la página vive en sitio/civil/ y comparte imágenes, estilos y programa con la principal
   html = html.replace(/(["(])(assets\/|fonts\.css|styles\.css|app\.js)/g, '$1../$2');
   return html;
